@@ -1,2 +1,19 @@
-# ESP32-Svitlo-Check
-Convenient device to monitor light in your home.
+# ESP32 Svilto Monitor
+
+Прошивка для **ESP32** (C++ / Arduino Core) для відстеження наявності світла через Telegram-бота. Працює на стандартних бібліотеках, без зовнішніх залежностей.
+
+## Як працює
+* **Світло з'явилось:** плата вмикається від розетки, підключається до Wi-Fi та надсилає сповіщення в Telegram.
+* **Світло є:** кожні 30 хв приходить беззвучний звіт із часом роботи (uptime) та поточним часом (NTP).
+* **Відновлення:** якщо інтернету немає на старті — стартове повідомлення досилається пізніше; при втраті Wi-Fi понад 5 хв виконується автоперезавантаження.
+
+## Налаштування
+1. Заповніть константи на початку коду:
+```cpp
+const char* ssid = "WIFI_NAME";
+const char* password = "WIFI_PASSWORD";
+const char* botToken = "BOT_TOKEN";
+const char* chatID = "CHAT_ID";
+```
+2. За потреби змініть часовий пояс (`gmtOffset_sec`, `daylightOffset_sec`) та інтервал звітів (`notifyInterval`).
+3. Прошийте ESP32 через Arduino IDE або PlatformIO (діагностика в Serial на **115200 бод**).
